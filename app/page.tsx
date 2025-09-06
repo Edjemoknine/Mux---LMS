@@ -6,6 +6,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  SignInButton,
+  SignUpButton,
+  SignedIn,
+  SignedOut,
+  UserButton,
+} from "@clerk/nextjs";
 import { Badge } from "@/components/ui/badge";
 import {
   Play,
@@ -73,12 +80,19 @@ export default function LandingPage() {
             </nav>
 
             <div className="flex items-center space-x-4">
-              <Button variant="ghost" className="hidden sm:inline-flex">
-                Sign In
-              </Button>
-              <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">
-                Get Started
-              </Button>
+              <SignedOut>
+                <SignUpButton>
+                  <Button variant="ghost" className="hidden sm:inline-flex">
+                    Sign In
+                  </Button>
+                </SignUpButton>
+                <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">
+                  <SignInButton>Get Started</SignInButton>
+                </Button>
+              </SignedOut>
+              <SignedIn>
+                <UserButton />
+              </SignedIn>
             </div>
           </div>
         </div>
@@ -392,8 +406,8 @@ export default function LandingPage() {
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-4">
-                  "Teaching React and Next.js with 8+ years of experience
-                  building scalable web applications."
+                  &quot;Teaching React and Next.js with 8+ years of experience
+                  building scalable web applications.&quot;
                 </p>
                 <Badge variant="secondary" className="mr-2">
                   React
@@ -423,8 +437,8 @@ export default function LandingPage() {
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-4">
-                  "Specializing in machine learning and data visualization with
-                  Python and advanced analytics."
+                  &quot;Specializing in machine learning and data visualization
+                  with Python and advanced analytics.&quot;
                 </p>
                 <Badge variant="secondary" className="mr-2">
                   Python
@@ -454,8 +468,8 @@ export default function LandingPage() {
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-4">
-                  "Creating beautiful, user-centered designs with 10+ years in
-                  product design and UX research."
+                  &quot;Creating beautiful, user-centered designs with 10+ years
+                  in product design and UX research.&quot;
                 </p>
                 <Badge variant="secondary" className="mr-2">
                   UI/UX
@@ -959,9 +973,9 @@ export default function LandingPage() {
                   ))}
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  "LearnHub's React course helped me land my dream job at a tech
-                  startup. The interactive projects and mentor support made all
-                  the difference. I got promoted within 6 months!"
+                  &quot;LearnHub&apos;s React course helped me land my dream job
+                  at a tech startup. The interactive projects and mentor support
+                  made all the difference. I got promoted within 6 months!&quot;
                 </p>
                 <div className="mt-4 pt-4 border-t border-border">
                   <div className="flex items-center text-sm text-muted-foreground">
@@ -991,9 +1005,9 @@ export default function LandingPage() {
                   ))}
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  "Creating courses on LearnHub transformed my teaching career.
-                  I now reach 10,000+ students globally and earn 3x more than
-                  traditional teaching. The platform is incredible!"
+                  &quot;Creating courses on LearnHub transformed my teaching
+                  career. I now reach 10,000+ students globally and earn 3x more
+                  than traditional teaching. The platform is incredible!&quot;
                 </p>
                 <div className="mt-4 pt-4 border-t border-border">
                   <div className="flex items-center text-sm text-muted-foreground">
@@ -1025,9 +1039,9 @@ export default function LandingPage() {
                   ))}
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  "The UX design and product management courses gave me the
-                  skills to transition careers. I'm now a Product Manager at a
-                  Fortune 500 company with 40% salary increase!"
+                  &quot;The UX design and product management courses gave me the
+                  skills to transition careers. I&apos;m now a Product Manager
+                  at a Fortune 500 company with 40% salary increase!&quot;
                 </p>
                 <div className="mt-4 pt-4 border-t border-border">
                   <div className="flex items-center text-sm text-muted-foreground">

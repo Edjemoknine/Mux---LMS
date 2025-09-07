@@ -11,6 +11,8 @@
   "dependencies": {
     "@clerk/nextjs": "^6.31.9",
     "@hookform/resolvers": "^5.2.1",
+    "@mux/mux-node": "^12.7.0",
+    "@mux/mux-player-react": "^3.5.3",
     "@prisma/client": "^6.15.0",
     "@radix-ui/react-select": "^2.2.6",
     "@radix-ui/react-slot": "^1.2.3",
